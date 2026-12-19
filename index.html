@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211616">
+  <meta name="description" content="A little January 1 birthday surprise for Jana.">
+  <title>Happy Birthday, Jana! ♡</title>
+  <link rel="icon" href="assets/heart.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="birthday.js" defer></script>
+</head>
+<body>
+  <header class="masthead frame">
+    <a class="wordmark" href="#top"><span aria-hidden="true">✦</span> For Jana</a>
+    <div class="masthead-date">JANUARY 01</div>
+  </header>
+
+  <main id="top" class="frame">
+    <div class="card-experience" id="card-experience">
+      <div class="card-stage" id="card-stage" hidden>
+        <span class="stage-star stage-star-left" aria-hidden="true">✧</span>
+        <span class="stage-star stage-star-right" aria-hidden="true">✦</span>
+        <button class="cover-button" id="open-card" type="button" aria-label="Open Jana’s birthday card" aria-controls="card-inside">
+          <span class="cover-book" aria-hidden="true">
+            <span class="cover-front">
+              <span class="cover-border"></span>
+              <span class="cover-bow"><span></span></span>
+              <span class="cover-kicker">A BIRTHDAY CARD FOR</span>
+              <span class="cover-name">Jana</span>
+              <span class="cover-greeting" lang="ar-EG" dir="rtl">كل سنة وإنتِ طيبة</span>
+              <span class="cover-from">From William</span>
+            </span>
+          </span>
+          <span class="cover-action"><span aria-hidden="true">✦</span> Open the card</span>
+        </button>
+      </div>
+
+      <section class="hero" id="card-inside" aria-labelledby="birthday-title">
+        <div class="theater">
+          <div class="cake-scene" id="cake-scene">
+            <img class="scenery" src="assets/paper-theater.webp" width="1350" height="900" alt="" fetchpriority="high">
+            <button type="button" class="stage-light left-light" aria-label="Left stage lantern" aria-pressed="true"></button>
+            <button type="button" class="stage-light right-light" aria-label="Right stage lantern" aria-pressed="true"></button>
+            <img class="flowers left-flowers" src="assets/ipe.webp" alt="Golden Brazilian ipê blossoms framing the cake">
+            <img class="flowers right-flowers" src="assets/ipe.webp" alt="">
+            <h1 id="birthday-title" tabindex="-1"><span>Happy birthday,</span><em>Jana!</em></h1>
+            <div class="cake-art" id="cake" role="img" aria-label="An illustrated cherry birthday cake with five lit candles">
+              <img class="cake" src="assets/cake-illustrated.webp" width="900" height="900" alt="">
+              <div class="candles" aria-hidden="true">
+                <span class="candle"></span><span class="candle"></span><span class="candle"></span><span class="candle"></span><span class="candle"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-paper">
+          <p class="light-hint">Tap either lantern to dim or brighten the Brazilian ipê flowers.</p>
+          <div class="hero-actions">
+            <button class="primary" id="wish" type="button"><span aria-hidden="true">✦</span> Make a wish</button>
+            <button class="text-button" id="open-letter" type="button" aria-haspopup="dialog">Open your note</button>
+          </div>
+          <p class="wish-message" id="wish-message" role="status"></p>
+          <p class="arabic-greeting" lang="ar-EG" dir="rtl">كل سنة وإنتِ طيبة يا جنى</p>
+          <div class="opening-message">
+            <p>Happy birthday! In Brazil, we have a tradition of wishing people more of the things that make them happiest on their special day.</p>
+            <p>So today, I’m wishing you a year overflowing with endless plates of mahshi, ice-cold Bepsi, and all the little joys that make you smile. Above all, I hope it’s filled with even more unforgettable moments and genuine laughs with the Brazilians lucky enough to have you in their lives, especially me.</p>
+            <p>I’m so grateful for having you in my life, no matter the distance. Wishing you the absolute best today and always!</p>
+          </div>
+          <aside class="brazil-note" aria-labelledby="brazil-title">
+            <div class="postage" aria-hidden="true">
+              <span lang="pt-BR">BRASIL</span>
+              <img src="assets/brigadeiros.webp" width="370" height="246" alt="" loading="lazy">
+            </div>
+            <div>
+              <h2 id="brazil-title">A little taste of Brazil</h2>
+              <p>Meet the brigadeiro, a Brazilian birthday sweet rolled in chocolate sprinkles. I’d save you the last one. Yes, even if you kept all the sweet corn.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <section class="details" id="card-details" aria-labelledby="details-title">
+      <div class="section-heading">
+        <h2 id="details-title">Very <em>Jana.</em></h2>
+        <span aria-hidden="true">✦ ✧ ✦</span>
+      </div>
+      <div class="cards">
+        <article class="card card-rose">
+          <span class="card-icon" aria-hidden="true">✦</span>
+          <h3>Sweet corn wish</h3>
+          <p>If I ask for just one kernel, does that still count as sharing?</p>
+        </article>
+        <article class="card card-lilac">
+          <span class="card-icon" aria-hidden="true">✧</span>
+          <h3>Mashallah, of course</h3>
+          <p>Thanks for getting me hooked on saying mashallah. I say it all the time now.</p>
+        </article>
+      </div>
+      <section class="fanous" aria-labelledby="fanous-title">
+        <div class="lantern" id="lantern" aria-hidden="true">
+          <span class="lantern-loop"></span>
+          <span class="lantern-roof"></span>
+          <span class="lantern-glass"></span>
+          <span class="lantern-base"></span>
+        </div>
+        <div class="fanous-copy">
+          <h2 id="fanous-title">A little <em>fanous</em> for you</h2>
+          <button class="text-button lantern-button" id="light-lantern" type="button" aria-expanded="false" aria-controls="lantern-message" hidden>Light the lantern <span aria-hidden="true">✧</span></button>
+          <div class="lantern-message" id="lantern-message">
+            <p lang="ar-EG" dir="rtl">ربنا يفرّح قلبك دايمًا يا جنى</p>
+            <p>May God always fill your heart with joy, Jana.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer frame" id="card-footer">
+    <button class="text-button close-card" id="close-card" type="button" hidden>Close the card</button>
+  </footer>
+
+  <dialog id="letter" class="letter" aria-labelledby="letter-title">
+    <form method="dialog" class="letter-close"><button aria-label="Close birthday note" autofocus>×</button></form>
+    <p class="eyebrow"><span aria-hidden="true">✴</span> A LITTLE NOTE FOR YOU</p>
+    <h2 id="letter-title">Dear <em>Jana,</em></h2>
+    <p>Thanks for teaching me Arabic and making me laugh when I get it wrong. I’m really glad I know you.</p>
+    <p>I wish you many years of life, mashallah. I hope this one brings you plenty to laugh about and a few surprises worth telling me about.</p>
+    <p>P.S. You do have a good Portuguese.</p>
+    <p class="letter-signature">Happy birthday!<br><span>William D. Oliveira</span></p>
+  </dialog>
+</body>
+</html>
