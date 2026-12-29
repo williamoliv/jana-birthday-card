@@ -1,9 +1,5 @@
 // Midnight on 1 January in Cairo (UTC+2 in winter), the same instant everywhere.
-// TEMPORARY phone test: opens at this time, then goes back to the real birthday an hour later.
-const PHONE_TEST = Date.parse('2026-12-29T18:45:00.000Z');
-const BIRTHDAY = Date.now() < PHONE_TEST + 3600000
-  ? PHONE_TEST
-  : Date.parse('2027-01-01T00:00:00+02:00');
+const BIRTHDAY = Date.parse('2027-01-01T00:00:00+02:00');
 const gift = document.querySelector('#gift');
 const giftBox = document.querySelector('#gift-box');
 const giftTitle = document.querySelector('#gift-title');
