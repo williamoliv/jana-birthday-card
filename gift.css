@@ -1,0 +1,48 @@
+body.wrapped { overflow-x: clip; background: #f8cdd8; color: #5c1230; }
+#gift {
+  min-height: 100svh;
+  max-width: 480px;
+  margin: auto;
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+#gift-title { font: 700 clamp(2.1rem, 10vw, 2.9rem)/1.05 var(--display); }
+#gift-box {
+  width: min(100%, 390px, 50svh);
+  margin: 14px 0 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: none;
+  touch-action: manipulation;
+}
+#gift-box:focus-visible { outline-color: #a8163f; }
+#gift-box svg { overflow: visible; }
+#whole-box { transform-box: fill-box; transform-origin: 50% 100%; }
+#bow, #tag { transform-box: view-box; transform-origin: 160px 100px; }
+#tag { transform-origin: 172px 114px; }
+#shadow { transform-box: fill-box; transform-origin: center; }
+#lid { transform-box: fill-box; transform-origin: center; }
+#gift-reply { min-height: 2.9em; margin: 6px 0; font-size: 1.35rem; font-weight: 400; }
+#countdown dl { display: grid; grid-template-columns: repeat(4, 1fr); width: min(84vw, 350px); margin: 0 auto; }
+#countdown dd { margin: 0; color: #a8163f; font: 700 3.3rem/1 var(--display); }
+#countdown dt { font-size: 1.05rem; }
+#countdown p { font-size: 1.1rem; text-wrap: balance; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Every few seconds something inside gives the box a nudge. */
+  #whole-box { animation: nudge 4.2s linear infinite; }
+  @keyframes nudge {
+    0%, 76%, 100% { transform: none; }
+    78% { transform: scale(1.03, .96); }
+    81% { transform: translateY(-11px) rotate(-3deg); }
+    83% { transform: translateY(-8px) rotate(3.5deg); }
+    85% { transform: translateY(-10px) rotate(-3.5deg); }
+    87% { transform: translateY(-6px) rotate(3deg); }
+    90% { transform: scale(1.05, .94); }
+    94% { transform: scale(.99, 1.02); }
+  }
+}

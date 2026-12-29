@@ -4,15 +4,76 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#dce8f4">
-  <meta name="description" content="A little January 1 birthday surprise for Jana.">
-  <title>Happy Birthday, Jana! ♡</title>
+  <meta name="theme-color" content="#f8cdd8">
+  <meta name="description" content="There’s something inside. You can’t open it yet.">
+  <title>A gift for Jana ♡</title>
   <link rel="icon" href="assets/heart.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="gift.css">
   <script src="birthday.js" defer></script>
+  <script src="gift.js" defer></script>
 </head>
-<body>
-  <main>
+<body class="wrapped">
+  <section id="gift" aria-labelledby="gift-title">
+    <h1 id="gift-title">Jana, this one’s for you</h1>
+    <button id="gift-box" type="button" aria-label="Shake the gift">
+      <svg viewBox="0 0 320 318" aria-hidden="true">
+        <defs>
+          <pattern id="gingham" width="28" height="28" patternUnits="userSpaceOnUse" x="48">
+            <path fill="#fff5f6" d="M0 0h28v28H0z"/>
+            <path fill="#ee8ba6" opacity=".5" d="M0 0h14v28H0z"/>
+            <path fill="#ee8ba6" opacity=".5" d="M0 0h28v14H0z"/>
+          </pattern>
+          <pattern id="lace" width="16" height="13" patternUnits="userSpaceOnUse" x="48" y="158">
+            <circle cx="8" cy="2" r="8.5" fill="#fff"/>
+            <circle cx="8" cy="5" r="1.7" fill="#ee8ba6"/>
+          </pattern>
+          <linearGradient id="satin">
+            <stop stop-color="#a8163f"/><stop offset=".45" stop-color="#dc4469"/><stop offset="1" stop-color="#a8163f"/>
+          </linearGradient>
+        </defs>
+        <ellipse id="shadow" cx="160" cy="303" rx="128" ry="11" fill="#b8506e" opacity=".3"/>
+        <g id="whole-box">
+          <path fill="url(#gingham)" d="M48 150h224v146a7 7 0 0 1-7 7H55a7 7 0 0 1-7-7z"/>
+          <path fill="url(#satin)" d="M141 150h38v153h-38z"/>
+          <path fill="url(#lace)" d="M48 158h224v13H48z"/>
+          <g id="lid">
+            <rect x="36" y="112" width="248" height="47" rx="7" fill="#f4a3b8"/>
+            <path fill="#fff" opacity=".35" d="M43 112h234a7 7 0 0 1 7 7v3H36v-3a7 7 0 0 1 7-7z"/>
+            <path fill="url(#satin)" d="M141 112h38v47h-38z"/>
+            <g id="bow" fill="#c4284f" stroke="#8f1035" stroke-width="2" stroke-linejoin="round">
+              <path d="M150 100C128 122 112 148 84 172l22 1 9 19c20-26 38-54 50-86z"/>
+              <path d="M170 100c22 22 38 48 66 72l-22 1-9 19c-20-26-38-54-50-86z"/>
+              <path fill="#dc4469" d="M158 98C130 48 84 22 56 38c-26 16-12 66 20 78 28 8 60-2 82-18z"/>
+              <path fill="#dc4469" d="M162 98c28-50 74-76 102-60 26 16 12 66-20 78-28 8-60-2-82-18z"/>
+              <path fill="#8f1035" stroke="none" d="M146 94C122 66 94 52 80 62c-10 10 2 30 20 36 16 5 32 1 46-4zM174 94c24-28 52-42 66-32 10 10-2 30-20 36-16 5-32 1-46-4z"/>
+              <rect x="143" y="80" width="34" height="38" rx="12"/>
+            </g>
+            <g id="tag">
+            <path d="M172 114q32 24 40 74" fill="none" stroke="#fff3cf" stroke-width="2.5"/>
+            <g transform="rotate(9 214 214)">
+              <path fill="#fff3cf" stroke="#d9b56c" stroke-width="1.5" d="M182 200l14-14h36l14 14v62h-64z"/>
+              <circle cx="214" cy="196" r="4" fill="#c4284f"/>
+              <text x="214" y="220" text-anchor="middle" font-family="Patrick Hand" font-size="15" fill="#5c1230">for</text>
+              <text x="214" y="248" text-anchor="middle" font-family="Great Vibes" font-size="25" fill="#a8163f">Jana</text>
+            </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </button>
+    <p id="gift-reply" role="status" dir="auto">Go on, give it a little shake.</p>
+    <div id="countdown">
+      <dl role="timer">
+        <div><dd id="days">--</dd><dt>days</dt></div>
+        <div><dd id="hours">--</dd><dt>hours</dt></div>
+        <div><dd id="minutes">--</dd><dt>minutes</dt></div>
+        <div><dd id="seconds">--</dd><dt>seconds</dt></div>
+      </dl>
+      <p>It opens at midnight in Cairo, when your birthday begins.</p>
+    </div>
+  </section>
+  <main hidden>
     <section class="cover" aria-label="Birthday card for Jana">
       <div class="paper">
         <div class="drawing">
