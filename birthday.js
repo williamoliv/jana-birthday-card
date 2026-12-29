@@ -1,128 +1,99 @@
-const wishButton = document.querySelector('#wish');
+const slider = document.querySelector('#slider');
+const strip = document.querySelector('.strip');
+const label = document.querySelector('#label');
+const opener = document.querySelector('#open-card');
+const inside = document.querySelector('#inside');
+const wish = document.querySelector('#wish');
 const wishMessage = document.querySelector('#wish-message');
-const cake = document.querySelector('#cake');
-const cakeScene = document.querySelector('#cake-scene');
-const letter = document.querySelector('#letter');
+const flame = document.querySelector('#flame');
 const openLetter = document.querySelector('#open-letter');
-const experience = document.querySelector('#card-experience');
-const stage = document.querySelector('#card-stage');
-const openCardButton = document.querySelector('#open-card');
-const closeCardButton = document.querySelector('#close-card');
-const inside = document.querySelector('#card-inside');
-const birthdayTitle = document.querySelector('#birthday-title');
-const details = document.querySelector('#card-details');
-const footer = document.querySelector('#card-footer');
+const letter = document.querySelector('#letter');
 const lantern = document.querySelector('#lantern');
 const lanternButton = document.querySelector('#light-lantern');
 const lanternMessage = document.querySelector('#lantern-message');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const originalWish = wishButton.innerHTML;
-const litCakeLabel = cake.getAttribute('aria-label');
-const stageLights = cakeScene.querySelectorAll('.stage-light');
+function confetti() {
+  if (reducedMotion.matches || !Element.prototype.animate) return;
+  const colors = ['#e9769b', '#f5c842', '#486eaf', '#76c5bd', '#9b7bd8'];
+  const layer = document.createElement('div');
+  layer.className = 'confetti';
+  layer.setAttribute('aria-hidden', 'true');
+  document.body.append(layer);
+  for (let i = 0; i < 70; i++) {
+    const piece = document.createElement('i');
+    piece.style.background = colors[i % colors.length];
+    piece.style.left = Math.random() * 100 + '%';
+    layer.append(piece);
+    const drift = Math.random() * 180 - 90;
+    piece.animate([
+      { transform: 'translateY(-20px)' },
+      { transform: `translate(${drift}px, 105vh) rotate(${drift * 10}deg)` },
+    ], { duration: 1250 + Math.random() * 850, delay: Math.random() * 330, fill: 'both' });
+  }
+  setTimeout(() => layer.remove(), 2500);
+}
 
-stageLights.forEach(light => {
-  light.addEventListener('click', () => {
-    const lit = light.getAttribute('aria-pressed') === 'true';
-    light.setAttribute('aria-pressed', String(!lit));
-  });
+function openCard() {
+  if (!inside.hidden) return;
+  strip.hidden = opener.hidden = true;
+  inside.hidden = wish.hidden = false;
+  wish.focus({ preventScroll: true });
+  confetti();
+  wish.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+}
+
+function updateSlider() {
+  const position = slider.valueAsNumber;
+  strip.style.setProperty('--position', position / 100);
+  if (position >= 95) return openCard();
+  label.textContent = position > 65 ? 'Happy birthday!' :
+    position > 30 ? 'صديقة ظريفة' : '• a witty friend •';
+}
+
+slider.addEventListener('input', updateSlider);
+opener.addEventListener('click', openCard);
+wish.addEventListener('click', () => {
+  flame.style.visibility = 'hidden';
+  wish.hidden = true;
+  wishMessage.textContent = 'Everyone thinks the fireworks are for New Year’s. We know they’re for you, Jana.';
+  confetti();
+});
+document.querySelector('#close-card').addEventListener('click', () => {
+  inside.hidden = wish.hidden = true;
+  strip.hidden = opener.hidden = false;
+  wishMessage.textContent = '';
+  flame.style.visibility = '';
+  slider.value = 0;
+  updateSlider();
+  window.scrollTo(0, 0);
+  slider.focus({ preventScroll: true });
 });
 
-function closeCard(restoreFocus) {
-  experience.dataset.state = 'closed';
-  inside.inert = true;
-  details.hidden = true;
-  footer.hidden = true;
-  stage.hidden = false;
-  openCardButton.disabled = false;
+const lanternOn = new Audio('assets/lantern-on.wav');
+const lanternOff = new Audio('assets/lantern-off.wav');
 
-  if (restoreFocus) {
-    cakeScene.classList.remove('wish-made');
-    cake.setAttribute('aria-label', litCakeLabel);
-    wishButton.removeAttribute('aria-disabled');
-    wishButton.innerHTML = originalWish;
-    wishMessage.textContent = '';
-    cakeScene.querySelector('.fireworks')?.remove();
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    openCardButton.focus({ preventScroll: true });
-  }
-}
-
-async function openCard() {
-  if (experience.dataset.state !== 'closed') {
-    return;
-  }
-
-  experience.dataset.state = 'opening';
-  openCardButton.disabled = true;
-
-  if (!reducedMotion.matches && typeof cakeScene.getAnimations === 'function') {
-    await Promise.allSettled(cakeScene.getAnimations().map((animation) => animation.finished));
-  }
-
-  stage.hidden = true;
-  inside.inert = false;
-  details.hidden = false;
-  footer.hidden = false;
-  experience.dataset.state = 'open';
-  birthdayTitle.focus({ preventScroll: true });
-}
-
-function celebrate() {
-  if (cakeScene.classList.contains('wish-made')) {
-    return;
-  }
-
-  cakeScene.classList.add('wish-made');
-  cake.setAttribute('aria-label', 'An illustrated cherry birthday cake with five blown-out candles');
-  wishButton.setAttribute('aria-disabled', 'true');
-  wishButton.innerHTML = '<span aria-hidden="true">♡</span> Wish made!';
-  wishMessage.textContent = 'Everyone thinks the fireworks are for New Year’s. We know they’re for you, Jana.';
-
-  if (reducedMotion.matches || typeof Element.prototype.animate !== 'function') {
-    return;
-  }
-
-  const fireworks = document.createElement('div');
-  fireworks.className = 'fireworks';
-  fireworks.setAttribute('aria-hidden', 'true');
-  cakeScene.append(fireworks);
-  const radius = cakeScene.clientWidth * 0.14;
-  const bursts = [
-    { x: 18, y: 32, color: '#ffcf68' },
-    { x: 81, y: 23, color: '#a4ffda' },
-    { x: 33, y: 17, color: '#ffab98' },
-    { x: 73, y: 51, color: '#ffe198' },
-    { x: 25, y: 56, color: '#ffdb88' },
-  ];
-  bursts.forEach(({ x, y, color }, order) => {
-    for (let ray = 0; ray < 22; ray++) {
-      const spark = document.createElement('i');
-      spark.style.left = x + '%';
-      spark.style.top = y + '%';
-      spark.style.color = color;
-      fireworks.append(spark);
-      const angle = ray * Math.PI / 11;
-      const distance = radius * (0.55 + Math.random() * 0.45);
-      const dx = Math.cos(angle) * distance;
-      const dy = Math.sin(angle) * distance;
-      spark.animate([
-        { transform: 'scale(.4)', opacity: 0 },
-        { opacity: 1, offset: .08 },
-        { transform: `translate(${dx * .8}px, ${dy * .8}px)`, opacity: 1, offset: .48 },
-        { transform: `translate(${dx}px, ${dy + radius * .48}px) scale(.25)`, opacity: 0 },
-      ], { delay: order * 260, duration: 920 + Math.random() * 330, fill: 'both' });
-    }
+function playLanternSound(lit) {
+  const sound = lit ? lanternOn : lanternOff;
+  const previous = lit ? lanternOff : lanternOn;
+  previous.pause();
+  sound.currentTime = 0;
+  sound.play().catch(() => {
+    // The lantern still works when the device blocks playback.
   });
-  window.setTimeout(() => fireworks.remove(), 2400);
 }
 
-closeCard(false);
-closeCardButton.hidden = false;
-openCardButton.addEventListener('click', openCard);
-closeCardButton.addEventListener('click', () => closeCard(true));
-wishButton.addEventListener('click', celebrate);
 openLetter.addEventListener('click', () => letter.showModal());
+const souvenir = letter.querySelector('.souvenir');
+souvenir.addEventListener('toggle', () => {
+  if (souvenir.open && letter.open) {
+    souvenir.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  }
+});
+letter.addEventListener('close', () => {
+  souvenir.open = false;
+  letter.scrollTop = 0;
+});
 
 lanternButton.hidden = false;
 lanternMessage.hidden = true;
@@ -131,6 +102,7 @@ lanternButton.addEventListener('click', () => {
   lanternMessage.hidden = !lit;
   lantern.classList.toggle('lantern-lit', lit);
   lanternButton.setAttribute('aria-expanded', String(lit));
+  playLanternSound(lit);
   lanternButton.innerHTML = lit
     ? 'Dim the lantern <span aria-hidden="true">✦</span>'
     : 'Light the lantern <span aria-hidden="true">✧</span>';
