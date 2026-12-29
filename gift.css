@@ -1,4 +1,5 @@
-body.wrapped { overflow-x: clip; background: #f8cdd8; color: #5c1230; }
+body.wrapped { background: radial-gradient(circle at 50% 42%, #c23a55, #6b1f38 38%, #2b0f20 72%, #12080f) fixed; color: #ffe9cf; }
+#gift p { margin: 12px 0; }
 #gift {
   min-height: 100svh;
   max-width: 480px;
@@ -19,30 +20,74 @@ body.wrapped { overflow-x: clip; background: #f8cdd8; color: #5c1230; }
   border-radius: 24px;
   background: none;
   touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
-#gift-box:focus-visible { outline-color: #a8163f; }
+#gift-box:focus-visible { outline: 3px solid #ffc861; outline-offset: 4px; }
 #gift-box svg { overflow: visible; }
 #whole-box { transform-box: fill-box; transform-origin: 50% 100%; }
 #bow, #tag { transform-box: view-box; transform-origin: 160px 100px; }
 #tag { transform-origin: 172px 114px; }
 #shadow { transform-box: fill-box; transform-origin: center; }
 #lid { transform-box: fill-box; transform-origin: center; }
-#gift-reply { min-height: 2.9em; margin: 6px 0; font-size: 1.35rem; font-weight: 400; }
+#gift #gift-reply { min-height: 2.9em; margin: 6px 0; font-size: 1.35rem; font-weight: 400; }
 #countdown dl { display: grid; grid-template-columns: repeat(4, 1fr); width: min(84vw, 350px); margin: 0 auto; }
-#countdown dd { margin: 0; color: #a8163f; font: 700 3.3rem/1 var(--display); }
+#countdown dd { margin: 0; color: #ff9fae; font: 700 3.3rem/1 var(--display); }
 #countdown dt { font-size: 1.05rem; }
 #countdown p { font-size: 1.1rem; text-wrap: balance; }
-@media (prefers-reduced-motion: no-preference) {
-  /* Every few seconds something inside gives the box a nudge. */
-  #whole-box { animation: nudge 4.2s linear infinite; }
-  @keyframes nudge {
-    0%, 76%, 100% { transform: none; }
-    78% { transform: scale(1.03, .96); }
-    81% { transform: translateY(-11px) rotate(-3deg); }
-    83% { transform: translateY(-8px) rotate(3.5deg); }
-    85% { transform: translateY(-10px) rotate(-3.5deg); }
-    87% { transform: translateY(-6px) rotate(3deg); }
-    90% { transform: scale(1.05, .94); }
-    94% { transform: scale(.99, 1.02); }
-  }
+/* Idle: the box breathes softly, and now and then something inside nudges it.
+   It stays small and in place, so it also runs when a device asks for less motion. */
+#whole-box { animation: idle 5.6s ease-in-out infinite; }
+#tag { animation: dangle 2.8s ease-in-out infinite alternate; }
+@keyframes idle {
+  0%, 36%, 72% { transform: none; }
+  18%, 54% { transform: scale(1.012, .985); }
+  76% { transform: scale(1.025, .965); }
+  80% { transform: translateY(-8px) rotate(-2deg); }
+  84% { transform: translateY(-6px) rotate(2.2deg); }
+  88% { transform: translateY(-3px) rotate(-1.2deg); }
+  92% { transform: scale(1.025, .97); }
+  100% { transform: none; }
 }
+@keyframes dangle { from { transform: rotate(-2.5deg); } to { transform: rotate(3deg); } }
+.confetti { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+.confetti i { position: absolute; width: 9px; height: 6px; }
+
+/* Opening */
+#gift { position: relative; }
+#gift > :not(#rays):not(.treasure) { position: relative; z-index: 1; }
+#beam, #seam { opacity: 0; transition: opacity .4s; }
+#lid { transition: transform .35s cubic-bezier(.3, 1.8, .5, 1); }
+#seam { transform-box: fill-box; transform-origin: center; }
+#gift[data-crack='1'] #lid { transform: translateY(-7px) rotate(-2.5deg); }
+#gift[data-crack='1'] #seam { opacity: .7; }
+#gift[data-crack='2'] #lid, #gift[data-crack='3'] #lid { transform: translateY(-15px) rotate(3deg); }
+#gift[data-crack='2'] #seam, #gift[data-crack='3'] #seam { opacity: 1; }
+#gift[data-crack='2'] #beam { opacity: .22; }
+#gift[data-crack='3'] #beam { opacity: .5; transition-duration: .9s; }
+#gift[data-crack='open'] #beam, #gift[data-crack='open'] #seam { opacity: 1; transition-duration: .15s; }
+#rays {
+  position: fixed;
+  left: 50%;
+  top: 46%;
+  width: 190vmax;
+  height: 190vmax;
+  margin: -95vmax 0 0 -95vmax;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .8s;
+  background: repeating-conic-gradient(#ffc86138 0 9deg, transparent 9deg 24deg);
+  -webkit-mask: radial-gradient(#000 8%, transparent 48%);
+  mask: radial-gradient(#000 8%, transparent 48%);
+  animation: spin-rays 40s linear infinite;
+}
+@keyframes spin-rays { to { transform: rotate(1turn); } }
+#gift[data-crack='2'] #rays, #gift[data-crack='3'] #rays { opacity: .5; }
+#gift[data-crack='open'] #rays { opacity: 1; }
+.treasure { position: fixed; z-index: 3; pointer-events: none; opacity: 0; filter: drop-shadow(0 0 16px #ffc861a0); }
+.treasure svg { display: block; width: 100%; height: auto; overflow: visible; }
+#reveal { position: fixed; inset: 0; z-index: 10; pointer-events: none; opacity: 0; background: radial-gradient(#fff6dc, #ffcf8a 60%, #f0908a); }
+#gift-title { transition: opacity .3s; }
+#gift[data-crack='open'] #gift-title { opacity: 0; }

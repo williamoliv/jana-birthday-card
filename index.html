@@ -2,44 +2,50 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f8cdd8">
+  <meta name="theme-color" content="#12080f">
   <meta name="description" content="There’s something inside. You can’t open it yet.">
   <title>A gift for Jana ♡</title>
   <link rel="icon" href="assets/heart.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="balcony.css">
   <link rel="stylesheet" href="gift.css">
-  <script src="birthday.js" defer></script>
+  <script src="balcony.js" defer></script>
   <script src="gift.js" defer></script>
 </head>
 <body class="wrapped">
   <section id="gift" aria-labelledby="gift-title">
+    <div id="rays" aria-hidden="true"></div>
     <h1 id="gift-title">Jana, this one’s for you</h1>
     <button id="gift-box" type="button" aria-label="Shake the gift">
       <svg viewBox="0 0 320 318" aria-hidden="true">
         <defs>
           <pattern id="gingham" width="28" height="28" patternUnits="userSpaceOnUse" x="48">
-            <path fill="#fff5f6" d="M0 0h28v28H0z"/>
-            <path fill="#ee8ba6" opacity=".5" d="M0 0h14v28H0z"/>
-            <path fill="#ee8ba6" opacity=".5" d="M0 0h28v14H0z"/>
+            <path fill="#160c14" d="M0 0h28v28H0z"/>
+            <path fill="#8f1530" opacity=".38" d="M0 0h14v28H0z"/>
+            <path fill="#8f1530" opacity=".38" d="M0 0h28v14H0z"/>
           </pattern>
           <pattern id="lace" width="16" height="13" patternUnits="userSpaceOnUse" x="48" y="158">
-            <circle cx="8" cy="2" r="8.5" fill="#fff"/>
-            <circle cx="8" cy="5" r="1.7" fill="#ee8ba6"/>
+            <circle cx="8" cy="2" r="8.5" fill="#ffe9cf"/>
+            <circle cx="8" cy="5" r="1.7" fill="#a8163f"/>
           </pattern>
+          <linearGradient id="beam-light" x2="0" y1="1" y2="0"><stop stop-color="#fff3c4" stop-opacity=".95"/><stop offset=".5" stop-color="#ffb347" stop-opacity=".4"/><stop offset="1" stop-color="#ff5a74" stop-opacity="0"/></linearGradient>
+          <radialGradient id="seam-light"><stop stop-color="#fffbe6"/><stop offset=".55" stop-color="#ffc861" stop-opacity=".85"/><stop offset="1" stop-color="#ff7a4a" stop-opacity="0"/></radialGradient>
           <linearGradient id="satin">
             <stop stop-color="#a8163f"/><stop offset=".45" stop-color="#dc4469"/><stop offset="1" stop-color="#a8163f"/>
           </linearGradient>
         </defs>
-        <ellipse id="shadow" cx="160" cy="303" rx="128" ry="11" fill="#b8506e" opacity=".3"/>
+        <ellipse id="shadow" cx="160" cy="303" rx="128" ry="11" fill="#000" opacity=".3"/>
         <g id="whole-box">
+          <path id="beam" fill="url(#beam-light)" d="M56 152L-120-420h560L264 152z"/>
           <path fill="url(#gingham)" d="M48 150h224v146a7 7 0 0 1-7 7H55a7 7 0 0 1-7-7z"/>
           <path fill="url(#satin)" d="M141 150h38v153h-38z"/>
           <path fill="url(#lace)" d="M48 158h224v13H48z"/>
+          <ellipse id="seam" cx="160" cy="152" rx="128" ry="26" fill="url(#seam-light)"/>
           <g id="lid">
-            <rect x="36" y="112" width="248" height="47" rx="7" fill="#f4a3b8"/>
-            <path fill="#fff" opacity=".35" d="M43 112h234a7 7 0 0 1 7 7v3H36v-3a7 7 0 0 1 7-7z"/>
+            <rect x="36" y="112" width="248" height="47" rx="7" fill="#241019"/>
+            <path fill="#8f3a4b" opacity=".7" d="M43 112h234a7 7 0 0 1 7 7v3H36v-3a7 7 0 0 1 7-7z"/>
             <path fill="url(#satin)" d="M141 112h38v47h-38z"/>
             <g id="bow" fill="#c4284f" stroke="#8f1035" stroke-width="2" stroke-linejoin="round">
               <path d="M150 100C128 122 112 148 84 172l22 1 9 19c20-26 38-54 50-86z"/>
@@ -73,105 +79,155 @@
       <p>It opens at midnight in Cairo, when your birthday begins.</p>
     </div>
   </section>
-  <main hidden>
-    <section class="cover" aria-label="Birthday card for Jana">
-      <div class="paper">
-        <div class="drawing">
-    <svg viewBox="0 0 300 250" role="img" aria-label="Jana as Flork, with a yellow balloon and a birthday cake">
-      <g stroke="#2A3350" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <ellipse cx="46" cy="52" rx="24" ry="30" fill="#F5C842"/>
-        <path d="M46 82 L42 89 L50 89 Z" fill="#F5C842"/>
-        <path d="M46 89 Q40 118 44 142" fill="none"/>
-        <path d="M56 190 Q34 182 44 148" fill="none"/>
-        <circle cx="44" cy="145" r="5" fill="#fff"/>
-        <path d="M112 192 Q136 192 152 154" fill="none"/>
-        <circle cx="153" cy="149" r="5" fill="#fff"/>
-        <ellipse cx="70" cy="242" rx="12" ry="5" fill="#fff"/><ellipse cx="102" cy="242" rx="12" ry="5" fill="#fff"/>
-        <path d="M56 176 C50 205 48 228 50 240 L120 240 C122 228 120 205 114 176 Z" fill="#fff"/>
-        <ellipse cx="85" cy="152" rx="44" ry="32" fill="#fff"/>
-        <g transform="rotate(-8 86 124)"><path d="M66 126 L86 84 L106 126 Z" fill="#6FB6E8"/><circle cx="86" cy="82" r="6.5" fill="#E9769B"/><circle cx="82" cy="108" r="2.2" fill="#fff" stroke="none"/><circle cx="92" cy="118" r="2.2" fill="#fff" stroke="none"/></g>
-        <circle cx="70" cy="152" r="3.5" fill="#2A3350"/><circle cx="100" cy="152" r="3.5" fill="#2A3350"/>
-        <path d="M79 164 Q85 171 91 164" fill="none"/>
-        <ellipse cx="59" cy="165" rx="6" ry="4" fill="#E9769B" opacity=".4" stroke="none"/><ellipse cx="111" cy="165" rx="6" ry="4" fill="#E9769B" opacity=".4" stroke="none"/>
-        <rect x="148" y="40" width="144" height="122" rx="8" fill="#EAF2FB" stroke="#5C86B8"/>
-        <rect x="216" y="64" width="6" height="18" fill="#E9769B"/>
-        <ellipse id="flame" cx="219" cy="57" rx="4" ry="6.5" fill="#F5C842"/>
-        <rect x="168" y="84" width="104" height="50" rx="6" fill="#486eaf"/>
-        <path d="M160 138 Q220 160 280 138 L272 146 Q220 160 168 146 Z" fill="#9B7BD8"/>
-      </g>
-      <text x="220" y="106" text-anchor="middle" class="hand" font-size="24" fill="#fff">Happy</text>
-      <text x="220" y="128" text-anchor="middle" class="hand" font-size="24" fill="#fff">Birthday</text>
-      <text x="220" y="28" text-anchor="middle" font-family="Patrick Hand" font-size="17" letter-spacing="2" fill="#2A3350">WISHING YOU A</text>
-      <text x="220" y="204" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="34" fill="#2A3350" id="name">Jana!</text>
+  <div id="reveal" aria-hidden="true"></div>
+  <main id="balcony" hidden>
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+    <svg id="stars" aria-hidden="true" preserveAspectRatio="none"></svg>
+    <svg id="pipa" viewBox="0 0 80 150" aria-hidden="true">
+      <path d="M40 34Q10 260-90 620" fill="none" stroke="#ffe9cf" stroke-width="1" opacity=".35"/>
+      <path class="rabiola" d="M40 72q14 14 0 28t0 28 4 24" fill="none" stroke="#ffe9cf" stroke-width="1.500"/>
+      <g class="rabiola" fill="#e98295"><path d="M40 84l14-5v9zM42 98l-14-5v9zM36 112l-13-4v9zM40 126l14-5v9zM42 142l-13-5v9z"/></g>
+      <path fill="#c9213f" d="M40 4l34 24-34 46z"/><path fill="#160c14" stroke="#8f3a4b" stroke-width="1" d="M40 4L6 28l34 46z"/><path fill="#ffe3c8" d="M40 20l11 9-11 15-11-15z"/>
     </svg>
-        </div>
-        <div class="strip">
-          <span id="label" aria-hidden="true">• a witty friend •</span>
-          <span class="tab" aria-hidden="true">›</span>
-          <input type="range" min="0" max="100" value="0" id="slider" aria-label="Slide right to open your birthday card">
-        </div>
-        <button id="wish" hidden>Make a wish</button>
-        <p role="status" id="wish-message"></p>
+    <svg id="city" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <svg id="lights" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+
+    <header>
+      <h1 id="hello" tabindex="-1"><span lang="ar-EG" dir="rtl">كل سنة وإنتِ طيبة يا جنى!</span> <span class="english">Happy birthday, Jana</span></h1>
+      <div id="whisper" role="status"><p>Look around. Tap anything you like.</p></div>
+    </header>
+
+    <button id="moon" aria-label="The moon">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="moon-glow" cx="50" cy="50" r="48" fill="#ffe9cf"/><g class="moon-face"><circle cx="50" cy="50" r="33" fill="#ffe9cf"/><g fill="#e6c3a6" opacity=".55"><circle cx="39" cy="42" r="7"/><circle cx="62" cy="58" r="9"/><circle cx="59" cy="34" r="4"/><circle cx="41" cy="64" r="4.5"/></g></g></svg>
+    </button>
+
+    <button id="lamp" aria-label="Turn on the lights" aria-pressed="false">
+      <svg viewBox="0 0 120 220" aria-hidden="true">
+        <defs><radialGradient id="lamplight"><stop stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffb347" stop-opacity=".7"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>
+        <path d="M60-60V112" stroke="#0d070b" stroke-width="3"/>
+        <circle class="lamp-glow" cx="60" cy="186" r="135" fill="url(#lamplight)"/>
+        <circle class="bulb" cx="60" cy="184" r="15"/>
+        <path fill="#0d070b" d="M51 108h18v18H51z"/>
+        <path fill="#c9213f" d="M50 124h20c24 5 41 27 44 56H6c3-29 20-51 44-56z"/>
+        <path fill="#fff" opacity=".22" d="M46 132c-15 7-25 20-29 38h9c3-16 10-29 20-38z"/>
+        <path fill="#8f1530" d="M4 178h112v7H4z"/>
+      </svg>
+    </button>
+
+    <svg class="rail" aria-hidden="true"><defs>
+      <pattern id="bars" width="64" height="100" patternUnits="userSpaceOnUse">
+        <path d="M8 8v92M40 8v92" stroke="#0d070b" stroke-width="4"/><circle cx="24" cy="34" r="13.5" fill="none" stroke="#0d070b" stroke-width="3.5"/><circle cx="56" cy="34" r="6" fill="#8f1530"/><path d="M24 48v52" stroke="#0d070b" stroke-width="3"/>
+      </pattern></defs>
+      <rect width="100%" height="100%" fill="url(#bars)"/><rect width="100%" height="10" rx="3" fill="#0d070b"/><rect width="100%" height="2" y="1" fill="#8f3a4b"/>
+    </svg>
+
+    <div id="table">
+      <svg class="cloth" aria-hidden="true"><defs>
+        <pattern id="check" width="64" height="64" patternUnits="userSpaceOnUse">
+          <path fill="#1d0f17" d="M0 0h64v64H0z"/><path fill="#c9213f" opacity=".5" d="M0 0h32v64H0z"/><path fill="#c9213f" opacity=".5" d="M0 0h64v32H0z"/>
+        </pattern>
+        <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#160c14" stop-opacity=".25"/><stop offset="1" stop-color="#160c14" stop-opacity=".72"/></linearGradient></defs>
+        <rect width="100%" height="100%" fill="url(#check)"/><rect width="100%" height="100%" fill="url(#dusk)"/>
+        <rect width="100%" height="12" fill="#160c14"/><rect width="100%" height="3" y="14" fill="#e98295"/>
+      </svg>
+      <div class="things">
+        <button class="thing" id="radio" aria-label="Radio is off. Play lo-fi">
+          <svg viewBox="0 0 220 150" aria-hidden="true">
+            <ellipse cx="110" cy="141" rx="104" ry="8" fill="#000" opacity=".45"/>
+            <path d="M52 34V16a8 8 0 0 1 8-8h100a8 8 0 0 1 8 8v18" fill="none" stroke="#2b1a24" stroke-width="8"/>
+            <path d="M176 32l26-34" stroke="#b9a3a8" stroke-width="3" stroke-linecap="round"/>
+            <rect x="8" y="30" width="204" height="110" rx="12" fill="#1c1118"/><rect x="8" y="30" width="204" height="22" rx="11" fill="#c9213f"/><path fill="#c9213f" d="M8 42h204v12H8z"/>
+            <g fill="#ffe3c8"><rect x="22" y="38" width="14" height="8" rx="2"/><rect x="40" y="38" width="14" height="8" rx="2"/><rect x="58" y="38" width="14" height="8" rx="2"/><rect x="118" y="37" width="78" height="10" rx="3"/></g><path id="needle" d="M140 37v10" stroke="#c9213f" stroke-width="3"/>
+            <g class="speaker"><circle cx="45" cy="97" r="31" fill="#38222d"/><circle cx="45" cy="97" r="22" fill="#120910"/><circle cx="45" cy="97" r="8" fill="#c9213f"/></g>
+            <g class="speaker"><circle cx="175" cy="97" r="31" fill="#38222d"/><circle cx="175" cy="97" r="22" fill="#120910"/><circle cx="175" cy="97" r="8" fill="#c9213f"/></g>
+            <rect x="82" y="68" width="56" height="42" rx="5" fill="#ffe3c8"/><path fill="#e98295" d="M82 73a5 5 0 0 1 5-5h46a5 5 0 0 1 5 5v7H82z"/><rect x="90" y="86" width="40" height="16" rx="8" fill="#1c1118"/>
+            <g class="reel" fill="none" stroke="#ffe3c8" stroke-width="2.5"><circle cx="98" cy="94" r="5" stroke-dasharray="4 3.8"/></g><g class="reel" fill="none" stroke="#ffe3c8" stroke-width="2.5"><circle cx="122" cy="94" r="5" stroke-dasharray="4 3.8"/></g>
+            <g fill="#5a3a48"><rect x="84" y="120" width="10" height="9" rx="2"/><rect x="98" y="120" width="10" height="9" rx="2"/><rect x="112" y="120" width="10" height="9" rx="2"/><rect x="126" y="120" width="10" height="9" rx="2"/></g>
+          </svg>
+        </button>
+        <button class="thing" id="mahshi" data-message="wishes" aria-label="Mahshi and an ice-cold Bepsi">
+          <svg viewBox="0 0 220 150" aria-hidden="true">
+            <defs><linearGradient id="can"><stop stop-color="#5a0f22"/><stop offset=".3" stop-color="#e0304f"/><stop offset=".75" stop-color="#b01b38"/><stop offset="1" stop-color="#4a0c1c"/></linearGradient>
+            <g id="roll"><rect width="58" height="21" rx="10" fill="#5f7a34"/><rect x="3" y="2" width="50" height="7" rx="3.5" fill="#86a24c"/><path d="M16 3l7 16M31 2l7 17" stroke="#47602a" stroke-width="1.8"/><ellipse cx="53" cy="10.500" rx="5.500" ry="9" fill="#e8a45c"/><circle cx="52" cy="7" r="1.600" fill="#fff0d8"/><circle cx="54" cy="12" r="1.600" fill="#fff0d8"/><circle cx="51" cy="14" r="1.300" fill="#fff0d8"/></g></defs>
+            <ellipse cx="82" cy="138" rx="82" ry="9" fill="#000" opacity=".45"/><ellipse cx="184" cy="138" rx="30" ry="7" fill="#000" opacity=".45"/>
+            <g class="plate">
+            <ellipse cx="82" cy="122" rx="80" ry="19" fill="#ffe3c8"/><ellipse cx="82" cy="119" rx="68" ry="14" fill="#d9b49a"/><ellipse cx="82" cy="122" rx="75" ry="16.500" fill="none" stroke="#c9213f" stroke-width="2.500"/>
+            <use href="#roll" x="20" y="100"/><use href="#roll" x="82" y="100"/><use href="#roll" x="50" y="104"/><use href="#roll" x="36" y="82"/><use href="#roll" x="72" y="83"/><use href="#roll" x="53" y="65"/>
+            <path d="M126 105q14-16 26 0-2 12-13 12t-13-12z" fill="#ffe08a"/><path d="M130 105q9-9 18 0z" fill="#fff6d0"/>
+            <g class="steam" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M66 56q-9-11 0-22t0-22"/><path d="M92 54q9-11 0-22t0-20"/></g>
+            </g>
+            <path fill="#cbb6ba" d="M162 34h44l5 8h-54z"/><path fill="url(#can)" d="M157 42h54v86l-5 8h-44l-5-8z"/><ellipse cx="184" cy="34" rx="22" ry="4.500" fill="#efe2e4"/><ellipse cx="187" cy="33.500" rx="8" ry="1.800" fill="#8d7a80"/>
+            <path fill="#120910" d="M157 72q27-12 54 0v32q-27 12-54 0z"/><text x="184" y="95" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="24" fill="#ffe3c8">Bepsi</text>
+            <g fill="#fff" opacity=".65"><circle cx="165" cy="58" r="2"/><circle cx="202" cy="54" r="2.300"/><circle cx="197" cy="118" r="2"/><circle cx="168" cy="116" r="2.400"/><circle cx="178" cy="124" r="1.600"/></g>
+          </svg>
+        </button>
+        <button class="thing" id="corn" data-message="terms" aria-label="Grilled sweet corn">
+          <svg viewBox="0 0 220 150" aria-hidden="true">
+            <defs><pattern id="kernels" width="13" height="14" patternUnits="userSpaceOnUse"><path fill="#c9811e" d="M0 0h13v14H0z"/><rect x="1" y="1" width="11" height="12" rx="4.500" fill="#ffc94d"/><rect x="3" y="2.500" width="5" height="3" rx="1.500" fill="#ffe9a3"/></pattern>
+            <clipPath id="cob"><path d="M58 76c0-20 16-28 40-28h62c26 0 42 14 48 28-6 14-22 28-48 28H98c-24 0-40-8-40-28z"/></clipPath></defs>
+            <ellipse cx="112" cy="128" rx="100" ry="9" fill="#000" opacity=".45"/>
+            <g transform="rotate(-9 110 80)">
+              <path fill="#6f8f3c" d="M78 40C44 34 20 52 4 78c22 26 50 40 84 34z"/><path fill="#8fae54" d="M92 100C60 122 30 118 8 108c22-2 44-18 58-36z"/><path fill="#a9c66d" d="M90 50C66 38 40 40 18 44c24 8 40 22 52 38z"/>
+              <g clip-path="url(#cob)"><path fill="url(#kernels)" d="M50 40h170v70H50z"/><g fill="#2a120a" opacity=".78"><rect x="92" y="57" width="11" height="12" rx="4"/><rect x="105" y="57" width="11" height="12" rx="4"/><rect x="118" y="71" width="11" height="12" rx="4"/><rect x="144" y="57" width="11" height="12" rx="4"/><rect x="157" y="71" width="11" height="12" rx="4"/><rect x="170" y="71" width="11" height="12" rx="4"/><rect x="131" y="85" width="11" height="12" rx="4"/><rect x="79" y="71" width="11" height="12" rx="4"/><rect x="183" y="57" width="11" height="12" rx="4"/></g><path fill="#7a3a08" opacity=".35" d="M50 88h170v24H50z"/></g>
+              <path fill="#7f9f47" d="M84 46c-20 8-28 20-28 32s10 24 30 28c-34 4-58-8-66-28 12-20 34-34 64-32z"/>
+            </g>
+            <g class="steam" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M128 40q-9-10 0-20t0-18"/><path d="M160 42q9-10 0-20t0-18"/></g>
+          </svg>
+        </button>
+        <button class="thing" id="letter" data-message="letter-text" aria-label="A letter for you">
+          <svg viewBox="0 0 220 150" aria-hidden="true">
+            <defs><pattern id="airmail" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="skewX(-30)"><path fill="#fff4e6" d="M0 0h36v36H0z"/><path fill="#c9213f" d="M0 0h10v36H0z"/><path fill="#160c14" d="M18 0h10v36H18z"/></pattern></defs>
+            <ellipse cx="112" cy="137" rx="98" ry="8" fill="#000" opacity=".45"/>
+            <g transform="rotate(-5 110 75)"><rect x="22" y="18" width="176" height="112" rx="5" fill="url(#airmail)"/><rect x="31" y="27" width="158" height="94" fill="#fff4e6"/><path d="M31 121l62-50M189 121l-62-50" stroke="#dcc0ac" stroke-width="2.500"/><path fill="#fbe2cd" stroke="#dcc0ac" stroke-width="2.500" stroke-linejoin="round" d="M31 27h158l-68 57q-11 8-22 0z"/><path fill="#a8163f" d="M110 68c10-3 19 3 20 12 3 9-3 18-12 20-8 5-19 2-23-6-6-8-2-19 6-23 2-2 5-3 9-3z"/><path fill="#e0506c" d="M110 95c-9-7-13-11-11-16 2-4 8-4 11 1 3-5 9-5 11-1 2 5-2 9-11 16z"/></g>
+          </svg>
+        </button>
+        <button class="thing" id="tea" data-message="family" aria-label="Mint tea for your family">
+          <svg viewBox="0 0 220 150" aria-hidden="true">
+            <defs><linearGradient id="brew" x2="0" y2="1"><stop stop-color="#e07a2c"/><stop offset="1" stop-color="#8f2a12"/></linearGradient>
+            <g id="glass"><path fill="#ffe9cf" opacity=".28" d="M0 0h42l-5 62q-1 6-7 6H12q-6 0-7-6z"/><path fill="url(#brew)" d="M2 15h38l-4 45q-1 5-6 5H12q-5 0-6-5z"/><ellipse cx="21" cy="15" rx="19" ry="4" fill="#f09a4a"/><path fill="#5f8a3c" d="M12 14C4 4 8-6 14-10c6 7 6 16 2 24zM19 14c-2-12 6-20 14-21 1 10-4 18-10 21z"/><path fill="#fff" opacity=".45" d="M7 22h4l3 34h-4z"/></g></defs>
+            <ellipse cx="110" cy="137" rx="104" ry="10" fill="#000" opacity=".45"/>
+            <ellipse cx="110" cy="124" rx="104" ry="20" fill="#8f1530"/><ellipse cx="110" cy="120" rx="104" ry="19" fill="#c9213f"/><ellipse cx="110" cy="120" rx="92" ry="14" fill="#a8163f"/>
+            <path d="M128 66c30-10 34 30 4 34" fill="none" stroke="#1c1118" stroke-width="8"/>
+            <path fill="#1c1118" d="M70 78L48 58l-7 5 25 40zM68 118c-10-30 2-56 32-58 30 2 42 28 32 58z"/><path fill="#c9213f" d="M80 62q20-18 40 0z"/><circle cx="100" cy="48" r="6" fill="#ffe3c8"/><path fill="#fff" opacity=".14" d="M78 72c-7 12-7 24-4 36h7c-3-13-2-25 5-36z"/>
+            <use href="#glass" x="10" y="58"/><use href="#glass" x="158" y="58"/>
+            <g class="steam" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M38 40q-8-10 0-20t0-16"/><path d="M186 40q8-10 0-20t0-16"/></g>
+          </svg>
+        </button>
       </div>
-    </section>
-    <button id="open-card" class="hint">Slide right or tap here to open</button>
-    <div id="inside" hidden>
-      <section class="card" aria-labelledby="greeting">
-        <h1 id="greeting" tabindex="-1" lang="ar-EG" dir="rtl">كل سنة وإنتِ طيبة يا جنى! عقبال مية سنة 🎉</h1>
-        <div class="opening-message">
-            <p>Happy birthday! In Brazil, we have a tradition of wishing people more of the things that make them happiest on their special day.</p>
-            <p>So today, I’m wishing you a year overflowing with endless plates of mahshi, ice-cold Bepsi, and all the little joys that make you smile. Above all, I hope it’s filled with even more unforgettable moments and genuine laughs with the Brazilians lucky enough to have you in their lives, especially me.</p>
-            <p>I’m so grateful for having you in my life, no matter the distance. Wishing you the absolute best today and always!</p>
-          </div>
-        <button id="open-letter" aria-haspopup="dialog">Open your note</button>
-      </section>
-      <section class="card brazil-note">
-        <img src="assets/brigadeiros.webp" width="370" height="246" alt="Three chocolate brigadeiros">
-        <h2>A little taste of Brazil</h2>
-        <p>Meet the brigadeiro, a Brazilian birthday sweet rolled in chocolate sprinkles. I’d save you the last one. Yes, even if you kept all the sweet corn.</p>
-      </section>
-      <section class="card">
-        <h2>Terms of being Jana’s friend</h2>
-        <ol>
-          <li><strong>Sweet corn wish</strong><br>If I ask for just one kernel, does that still count as sharing?</li>
-          <li><strong>Mashallah, of course</strong><br>Thanks for getting me hooked on saying mashallah. I say it all the time now.</li>
-          <li>Renews automatically every birthday. No cancellation allowed.</li>
-        </ol>
-      </section>
-      <section class="fanous" aria-labelledby="fanous-title">
-        <div class="lantern" id="lantern" aria-hidden="true">
-          <span class="lantern-loop"></span>
-          <span class="lantern-roof"></span>
-          <span class="lantern-glass"></span>
-          <span class="lantern-base"></span>
-        </div>
-        <div class="fanous-copy">
-          <h2 id="fanous-title">A little <em>fanous</em> for you</h2>
-          <button class="text-button lantern-button" id="light-lantern" type="button" aria-expanded="false" aria-controls="lantern-message" hidden>Light the lantern <span aria-hidden="true">✧</span></button>
-          <div class="lantern-message" id="lantern-message">
-            <p lang="ar-EG" dir="rtl">ربنا يفرّح قلبك دايمًا يا جنى</p>
-            <p>May God always fill your heart with joy, Jana.</p>
-          </div>
-        </div>
-      </section>
-      <button id="close-card" class="hint">Close the card</button>
     </div>
+    <div class="grain" aria-hidden="true"></div>
   </main>
-  <dialog id="letter" class="letter" aria-labelledby="letter-title">
-    <form method="dialog" class="letter-close"><button aria-label="Close birthday note" autofocus>×</button></form>
-    <p class="eyebrow"><span aria-hidden="true">✴</span> A LITTLE NOTE FOR YOU</p>
-    <h2 id="letter-title">Dear <em>Jana,</em></h2>
+
+  <dialog id="message" aria-labelledby="message-title">
+    <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+    <div id="message-text"></div>
+  </dialog>
+
+  <template id="wishes">
+    <h2 id="message-title" lang="ar-EG" dir="rtl">كل سنة وإنتِ طيبة يا جنى! عقبال مية سنة 🎉</h2>
+    <p>Happy birthday! In Brazil, we have a tradition of wishing people more of the things that make them happiest on their special day.</p>
+    <p>So today, I’m wishing you a year overflowing with endless plates of mahshi, ice-cold Bepsi, and all the little joys that make you smile. Above all, I hope it’s filled with even more unforgettable moments and genuine laughs with the Brazilians lucky enough to have you in their lives, especially me.</p>
+    <p>I’m so grateful for having you in my life, no matter the distance. Wishing you the absolute best today and always!</p>
+  </template>
+  <template id="terms">
+    <h2 id="message-title">Terms of being Jana’s friend</h2>
+    <ol>
+      <li><strong>Sweet corn wish</strong><br>If I ask for just one kernel, does that still count as sharing?</li>
+      <li><strong>Mashallah, of course</strong><br>Thanks for getting me hooked on saying mashallah. I say it all the time now.</li>
+      <li>Renews automatically every birthday. No cancellation allowed.</li>
+    </ol>
+  </template>
+  <template id="family">
+    <h2 id="message-title" lang="ar-EG" dir="rtl">تحية طيبة من البرازيل لعيلة جنى</h2>
+    <p lang="ar-EG" dir="rtl">يا رب تكونوا مجتمعين ومبسوطين النهارده.</p>
+    <p>Warm greetings from Brazil to Jana’s family. I hope you’re all together and happy today.</p>
+  </template>
+  <template id="letter-text">
+    <h2 id="message-title">Dear Jana,</h2>
     <p>Thanks for teaching me Arabic and making me laugh when I get it wrong. I’m really glad I know you.</p>
     <p>I wish you many years of life, mashallah. I hope this one brings you plenty to laugh about and a few surprises worth telling me about.</p>
     <p>P.S. You do have a good Portuguese.</p>
-    <p class="letter-signature">Happy birthday!<br><span>William D. Oliveira</span></p>
-    <details class="souvenir">
-      <summary>A postcard from Brazil</summary>
-      <figure class="postcard">
-        <img src="assets/coast.webp" width="690" height="460" alt="A red canoe on a quiet beach along São Paulo’s forested coast">
-        <figcaption>Come to São Paulo Habibi</figcaption>
-      </figure>
-    </details>
-  </dialog>
+    <p>Happy birthday!<br><span class="signature">William D. Oliveira</span></p>
+  </template>
 </body>
 </html>

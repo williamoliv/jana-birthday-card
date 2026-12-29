@@ -1,0 +1,128 @@
+#balcony {
+  --table: 34svh;
+  --rail: 11svh;
+  --thing: min(17.6vw, 30svh, 270px);
+  position: relative;
+  height: 100svh;
+  min-height: 320px;
+  overflow: hidden;
+  color: #ffe9cf;
+  background: linear-gradient(#12080f, #2b0f20 26%, #6b1f38 50%, #c65a62 68%, #f0a07a 80%);
+}
+#balcony > *, .cloth { position: absolute; }
+#balcony button { padding: 0; background: none; touch-action: manipulation; }
+#balcony button svg { display: block; width: 100%; height: auto; overflow: visible; }
+#balcony :focus-visible { outline: 3px solid #ffc861; outline-offset: 4px; border-radius: 12px; }
+#fireworks, #stars { inset: 0; width: 100%; height: 100%; }
+#stars { height: 45%; }
+#city { left: 0; bottom: var(--table); width: 100%; height: 46svh; }
+#lights { top: 0; left: 0; width: 100%; height: 30svh; }
+header { top: 23svh; left: 50%; width: min(92vw, 640px); transform: translateX(-50%); text-align: center; text-shadow: 0 2px 14px #12080fcc; pointer-events: none; }
+#hello:focus { outline: none; }
+#hello span { display: block; font: 700 clamp(1.2rem, min(5.2svh, 6.4vw), 2.7rem)/1.5 Cairo, sans-serif; }
+#hello .english { font: 400 clamp(1.7rem, min(6svh, 10.5vw), 3.2rem)/1.1 var(--script); color: #ff9fae; }
+#whisper { margin-top: 10px; font-size: clamp(1.1rem, 2.8svh, 1.35rem); line-height: 1.35; text-wrap: balance; }
+#whisper [lang] { font-family: Cairo, sans-serif; font-weight: 700; }
+#moon { top: 3svh; right: 22%; width: clamp(58px, 11svh, 100px); }
+#lamp { top: 0; left: 11%; width: clamp(66px, 14svh, 120px); transform-origin: 50% 0; }
+.lamp-glow { opacity: 0; transition: opacity .5s; pointer-events: none; }
+.bulb { fill: #7d4a3a; transition: fill .5s; }
+.halo { fill: #ffb347; opacity: 0; transition: opacity .5s; }
+.lit .bulb { fill: #ffe3a0; }
+.lit .halo { opacity: .28; }
+.lit .lamp-glow { opacity: .75; }
+#pipa { top: 3svh; left: 47%; width: clamp(34px, 6.5svh, 62px); overflow: visible; transform-origin: 50% 100%; animation: float 7s ease-in-out infinite alternate; }
+.rail { left: 0; bottom: var(--table); width: 100%; height: var(--rail); }
+#table { inset: auto 0 0; height: var(--table); }
+.cloth { filter: brightness(.8); inset: 0; width: 100%; height: 100%; }
+.things { position: absolute; inset: -4svh 0 0; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 1svh 1.6vw; }
+.thing { position: relative; width: var(--thing); }
+.plate { pointer-events: none; }
+.thing svg { transition: transform .25s; }
+.thing:hover svg { transform: translateY(-6px); }
+/* A small ember marks the things she hasn't opened yet. */
+.thing:not(.seen)::after { content: ''; position: absolute; top: 2%; right: 8%; width: 11px; height: 11px; border-radius: 50%; background: #ffc861; box-shadow: 0 0 14px 5px #ff9d4699; }
+.steam path { opacity: .28; }
+.grain { inset: 0; pointer-events: none; opacity: .13; mix-blend-mode: overlay; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+@media (max-aspect-ratio: 1/1) {
+  #balcony { --table: 37svh; --rail: 9svh; --thing: min(29vw, 17svh); }
+  #city { height: 40svh; }
+  header { top: 23.5svh; }
+  #lamp { left: 5%; width: min(23vw, 11.5svh, 120px); }
+  #moon { top: 4svh; right: 9%; }
+  .things { inset: 0 2vw; gap: 2svh 2.4vw; }
+  #radio, #mahshi { width: min(43vw, 22svh); }
+  #pipa { left: 43%; }
+}
+
+#message { width: min(92vw, 540px); max-height: 88svh; margin: auto; padding: 0; border: 0; border-radius: 6px; background: #fff4e6; color: #2a1220; }
+#message::before { content: ''; display: block; height: 16px; background: conic-gradient(from 135deg at 50% 0, #160c14 90deg, #c9213f 0) 0 0 / 32px 16px; }
+#message::backdrop { background: #12080fb8; }
+body:has(#message[open]) { overflow: hidden; }
+#message form { position: sticky; top: 10px; z-index: 1; height: 0; text-align: right; padding-right: 10px; }
+#message form button { width: 46px; height: 46px; border-radius: 50%; background: #160c14; color: #fff4e6; font-size: 1.6rem; line-height: 1; }
+#message :focus-visible { outline: 3px solid #c9213f; outline-offset: 3px; }
+#message-text { padding: 26px clamp(20px, 6vw, 36px) 32px; }
+#message-text h2 { margin-right: 48px; color: #b01b38; font: 700 2.3rem/1.1 var(--display); }
+#message-text h2[lang] { font: 700 1.5rem/1.6 Cairo, sans-serif; }
+#message-text p { margin-top: 14px; }
+#message-text ol { margin: 14px 0 0; padding-left: 26px; }
+#message-text li + li { margin-top: 12px; }
+#message-text strong, #message-text li::marker { color: #b01b38; }
+.signature { font: 400 2.1rem/1.2 var(--script); color: #b01b38; }
+
+@keyframes float { 0% { transform: rotate(-7deg); } 50% { transform: translate(9px, 6px) rotate(5deg); } 100% { transform: translate(-7px, 2px) rotate(-3deg); } }
+@keyframes flutter-tail { from { transform: skewX(-9deg); } to { transform: skewX(10deg); } }
+.rabiola { transform-box: fill-box; transform-origin: 50% 0; animation: flutter-tail 1.7s ease-in-out infinite alternate; }
+
+/* Small movements that stay in place, so they are gentle enough to always run. */
+@keyframes sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+@keyframes flutter { from { transform: skewX(-5deg); } to { transform: skewX(6deg); } }
+@keyframes twinkle { 50% { opacity: .2; } }
+@keyframes spin { to { transform: rotate(1turn); } }
+@keyframes thump { 12% { transform: scale(1.06); } 40% { transform: none; } }
+@keyframes steam { 0% { opacity: 0; transform: translateY(8px); } 45% { opacity: .38; } 100% { opacity: 0; transform: translateY(-12px); } }
+@keyframes ember { 50% { opacity: .35; } }
+#lamp { animation: sway 3.8s ease-in-out infinite alternate; }
+.laundry { transform-box: fill-box; transform-origin: 50% 0; animation: flutter 2.6s ease-in-out infinite alternate; }
+.star, .window-blink { animation: twinkle 4s ease-in-out infinite; }
+.window-blink { animation: twinkle 11s steps(1) infinite; }
+.lit .string-bulb { animation: shimmer 3.5s ease-in-out infinite; }
+@keyframes shimmer { 50% { opacity: .6; } }
+.reel, .speaker { transform-box: fill-box; transform-origin: center; }
+#radio:is([data-station=lofi], [data-station=bailao]) .reel { animation: spin 3s linear infinite; }
+#radio[data-station=lofi] .speaker { animation: thump 1.622s infinite; }
+.steam path { animation: steam 4s ease-in-out infinite; }
+.steam path + path { animation-delay: -2s; }
+.thing::after { animation: ember 2.2s ease-in-out infinite; }
+.moon-glow { opacity: .06; transition: opacity 1.5s; }
+.moon-face { opacity: .55; transition: opacity 1.5s; }
+#moon.ready .moon-face { opacity: 1; }
+#moon.ready { filter: drop-shadow(0 0 18px #ffd796); }
+#moon.ready .moon-glow { animation: moonlight 2s ease-in-out infinite alternate; }
+@keyframes moonlight { from { opacity: .1; } to { opacity: .34; } }
+
+/* Bailão: one bounce per beat at 130 BPM. Everything dances except the Bepsi. */
+#balcony { --beat: .4615s; }
+.bailao #radio svg, .bailao #corn svg, .bailao #letter svg, .bailao #tea svg, .bailao .plate {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: dance calc(var(--beat) * 2) ease-in-out infinite;
+}
+.bailao #corn svg, .bailao #tea svg { animation-direction: reverse; }
+.bailao .speaker { animation: thump var(--beat) infinite; }
+.bailao #city { transform-origin: 50% 100%; animation: city-bounce var(--beat) ease-out infinite; }
+.bailao #lamp { animation: sway calc(var(--beat) * 2) ease-in-out infinite alternate; }
+.bailao .bulb { fill: #ffe3a0; }
+.bailao .halo { fill: #ff2f55; opacity: .5; }
+.bailao g:nth-child(even) > .string-bulb .halo { fill: #ffb347; }
+.bailao g:nth-child(odd) > .string-bulb { animation: shimmer calc(var(--beat) * 2) ease-in-out infinite; animation-delay: 0s !important; }
+.bailao g:nth-child(even) > .string-bulb { animation: shimmer calc(var(--beat) * 2) ease-in-out infinite; animation-delay: calc(var(--beat) * -1) !important; }
+@keyframes dance {
+  0%, 100% { transform: rotate(-5deg); }
+  25% { transform: translateY(-7px) scaleY(1.04); }
+  50% { transform: rotate(5deg); }
+  75% { transform: translateY(-7px) scaleY(1.04); }
+}
+@keyframes city-bounce { from { transform: scaleY(1.025); } to { transform: none; } }
