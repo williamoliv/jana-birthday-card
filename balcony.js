@@ -242,7 +242,11 @@ function fireworks() {
 }
 
 // ---- Radio: lo-fi, then our bailão, then off ----
-// Both are original and played live by the browser, so there is no music file or licence.
+// The lo-fi is played live by the browser. The bailão is our own version, in assets/bailao.mp3.
+const song = new Audio();
+song.preload = 'none';
+song.loop = true;
+song.src = 'assets/bailao.mp3';
 const BEAT = 60 / 74;
 const chords = [
   { bass: 45, notes: [60, 64, 67, 71] },
@@ -326,7 +330,7 @@ function startCrackle(context) {
   crackle.start();
 }
 
-// Our bailão: a Brazilian funk groove on a sixteen-step grid, with our own little riff.
+// Backup for when the song can't load: a Brazilian funk groove on a sixteen-step grid.
 const FUNK_STEP = 60 / 130 / 4;
 const funk = {
   kick: [0, 6, 8, 11],
@@ -372,10 +376,17 @@ const radioLabels = {
   bailao: 'Playing Parado no Bailão, our version. Turn the radio off',
 };
 
+// The song must start inside her tap, or phones block it.
+function playSong() {
+  song.currentTime = 0;
+  song.play().catch(() => {
+    if (music.station === 'bailao') startStation('bailao');
+  });
+}
+
 function setStation(name) {
   const context = getAudio();
   if (!context) return;
-  const station = stations[name];
   music.station = name;
   radio.dataset.station = name;
   radio.setAttribute('aria-label', radioLabels[name]);
@@ -388,8 +399,19 @@ function setStation(name) {
     setTimeout(() => old.disconnect(), 400);
     music.output = null;
   }
-  if (name === 'off') return;
+  song.pause();
+  // Start downloading the song while the lo-fi plays, so the next tap is instant.
+  if (name === 'lofi' && song.preload === 'none') {
+    song.preload = 'auto';
+    song.load();
+  }
+  if (name === 'lofi') startStation(name);
+  if (name === 'bailao') playSong();
+}
 
+function startStation(name) {
+  const context = getAudio();
+  const station = stations[name];
   const tone = context.createBiquadFilter();
   const limiter = context.createDynamicsCompressor();
   tone.type = 'lowpass';
@@ -475,8 +497,13 @@ radio.addEventListener('click', () => {
 // Go quiet when she switches app or locks the phone, and carry on when she returns.
 document.addEventListener('visibilitychange', () => {
   if (!audio) return;
-  if (document.hidden) audio.suspend();
-  else audio.resume();
+  if (document.hidden) {
+    audio.suspend();
+    song.pause();
+    return;
+  }
+  audio.resume();
+  if (music.station === 'bailao' && !music.output) song.play().catch(() => {});
 });
 
 drawStars();
